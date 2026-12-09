@@ -33,7 +33,7 @@ open the file in a browser to preview.
   time. The sidebar `[data-nav]` buttons drive `nav(target)` which toggles `hidden`/`block`.
 - The `sections` array (in the `<script>`) is the source of truth for which sections exist —
   **any new section's id suffix must be added there** or navigation won't work. Current value:
-  `['origins', 'curriculum', 'terminology', 'techniques', 'sparring', 'freesparring', 'forms', 'bunkai', 'school']`.
+  `['origins', 'curriculum', 'terminology', 'techniques', 'sparring', 'freesparring', 'forms', 'bunkai', 'app', 'reference', 'school']`.
 - Data-driven blocks render from JS arrays: `dictionary` (terminology table),
   `hyungList` (forms video cards), `matchList` (sparring match video cards), and
   `bunkaiList` (bunkai video cards). Their `populate*()` functions
@@ -79,6 +79,22 @@ Pronunciation audio (🔊 buttons) is **hot-linked** from `tangsoodoworld.com`
 (`audioBase` in the script) — not hosted in this repo, so playback depends on their server.
 A credit line at the end of the Terminology section attributes it; keep that citation if
 the audio stays.
+
+## Android app download
+
+The `sec-app` section ("Practice App (Android)") offers the *Tang Soo Do Forms* APK. The APK is
+**not in the repo** — it is a GitHub Release asset (`TangSooDoForms.apk`, ~103 MB), and the
+Download button (`#app-download`) points at
+`https://github.com/alexcch-byte/TTF/releases/latest/download/TangSooDoForms.apk`.
+
+- Source lives outside this repo, in `G:\My Drive\Android Studio\TangSooDo` (not under git).
+  Build with `gradlew :app:assembleRelease`; it signs with `~/.android/tangsoodo-release.jks`
+  (settings in `~/.android/tangsoodo-signing.properties`). **Back that key up** — a different key
+  cannot install over an existing copy of the app.
+- To ship an update: bump `versionCode`/`versionName` in `app/build.gradle.kts`, rebuild, and
+  `gh release create app-vX.Y.Z TangSooDoForms.apk -R alexcch-byte/TTF`. Then update the version
+  and size text in `sec-app` (the button needs no change: `latest` follows the newest release).
+- Keep this repo's releases app-only, since `releases/latest` must keep resolving to an APK.
 
 ## Deploying
 
